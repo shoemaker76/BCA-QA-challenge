@@ -1,4 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
+import { PageUrls } from 'ui/enums/PageUrls';
 
 export class LoginPage {
   readonly page: Page;
@@ -30,7 +31,7 @@ export class LoginPage {
   }
 
   async goto() {
-    await this.page.goto(this.url);
+    await this.page.goto(PageUrls.LoginPage);
   }
 
   async login(username: string, password: string) {
