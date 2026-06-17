@@ -12,4 +12,6 @@ export enum PageUrls {
   MaintenancePage = '/web/index.php/directory/viewDirectory',
   ClaimPage = '/web/index.php/claim/viewAssignClaim',
   BuzzPage = '/web/index.php/buzz/viewBuzz',
+  AddEmployeePage = '/web/index.php/pim/addEmployee',
+  EmployeeDetailsPage = '/web/index.php/pim/viewPersonalDetails/empNumber/',
 }

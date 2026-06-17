@@ -5,7 +5,6 @@ import { PageUrls } from 'ui/enums/PageUrls';
 
 export class DashboardPage {
   readonly page: Page;
-  readonly url: string;
   readonly header: HeaderPage;
   readonly sidebar: SidebarPage;
   readonly timeAtWorkWidget: Locator;
@@ -18,7 +17,6 @@ export class DashboardPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.url = '/web/index.php/dashboard/index';
     this.header = new HeaderPage(page);
     this.sidebar = new SidebarPage(page);
     const widgets = page.locator('.orangehrm-dashboard-widget-name');
