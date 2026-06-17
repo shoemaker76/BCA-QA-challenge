@@ -30,7 +30,8 @@
           "properties": {
             "id": {
               "description": "ID of the user",
-              "type": "integer"
+              "type": "integer",
+              "minimum": 1
             },
             "email": {
               "description": "Email of the user",

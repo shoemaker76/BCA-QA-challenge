@@ -1,6 +1,6 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
 import { validateSchema } from '../../utils/schema-loader';
 import { JsonSchemas } from '../enums/JsonSchemas';
+import { test, expect } from '../api-fixture';
 import ApiClient from '../clients/ApiClient';
 
 const usersPath = '/api/users';
@@ -9,9 +9,9 @@ const usersPath = '/api/users';
 let userId: number | undefined;
 
 // clean up the test data if needed
-test.afterEach(async ({ request }) => {
+test.afterEach(async ({ apiClient }) => {
   if (userId) {
-    const response = await request.delete(`${usersPath}/${userId}`);
+    const response = await apiClient.delete(`${usersPath}/${userId}`);
 
     //Assert status code is 204
     expect(response.status()).toBe(204);
@@ -21,8 +21,11 @@ test.afterEach(async ({ request }) => {
 
 test.describe(`GET ${usersPath}`, () => {
   test.describe('Positive cases', () => {
-    test('GET /users should return 200 and valid data', async ({ request }) => {
-      const response = await request.get(`${usersPath}?page=2`);
+    test('GET /users should return 200 and valid data', async ({ apiClient }) => {
+      const pageNumber = 2;
+      const queryParams = new URLSearchParams({ page: `${pageNumber}` });
+
+      const response = await apiClient.get(`${usersPath}`, queryParams);
 
       //Assert status code is 200
       expect(response.status()).toBe(200);
@@ -33,11 +36,14 @@ test.describe(`GET ${usersPath}`, () => {
 
       //Assert the data respects the JSON schema
       expect(isValid).toBeTruthy();
+
+      // Assert the correct page was returned
+      expect(responseBody.page).toEqual(pageNumber);
     });
 
-    test('GET user by id should return 200 and valid data', async ({ request }) => {
+    test('GET user by id should return 200 and valid data', async ({ apiClient }) => {
       //Precondition to get a random user
-      let response = await request.get(usersPath);
+      let response = await apiClient.get(usersPath);
 
       //Assert status code is 200
       expect(response.status()).toBe(200);
@@ -46,7 +52,7 @@ test.describe(`GET ${usersPath}`, () => {
       const user = responseBody.data[Math.floor(Math.random() * responseBody.data.length)];
 
       // Get the random user to test
-      response = await request.get(`/api/users/${user.id}`);
+      response = await apiClient.get(`/api/users/${user.id}`);
 
       // Assert status code is 200
       expect(response.status()).toBe(200);
@@ -59,9 +65,9 @@ test.describe(`GET ${usersPath}`, () => {
   });
 
   test.describe('Negative cases', () => {
-    test('GET user by id should return 200 and valid data', async ({ request }) => {
+    test('GET user by id should return 200 and valid data', async ({ apiClient }) => {
       const invalidId = 99999;
-      const response = await request.get(`/api/users/${invalidId}`);
+      const response = await apiClient.get(`/api/users/${invalidId}`);
 
       // Assert status code is 404
       expect(response.status()).toBe(404);
@@ -76,7 +82,7 @@ test.describe(`GET ${usersPath}`, () => {
 
 test.describe(`POST ${usersPath}`, () => {
   test.describe('Positive cases', () => {
-    test('POST /users should return 200 and valid data', async ({ request }) => {
+    test('POST /users should return 200 and valid data', async ({ apiClient }) => {
       const requestBody = {
         first_name: 'Test',
         last_name: 'User',
@@ -84,7 +90,7 @@ test.describe(`POST ${usersPath}`, () => {
         job: 'driver',
       };
 
-      const response = await request.post(usersPath, { data: requestBody });
+      const response = await apiClient.post(usersPath, requestBody);
 
       //Assert status code is 201
       expect(response.status()).toBe(201);
@@ -100,7 +106,7 @@ test.describe(`POST ${usersPath}`, () => {
 
 test.describe(`PUT ${usersPath}`, () => {
   test.describe('Positive cases', () => {
-    test('PUT /users/id should return 200 and valid data', async ({ request }) => {
+    test('PUT /users/id should return 200 and valid data', async ({ apiClient }) => {
       // Precondition: create the user to be updated
       let requestBody = {
         first_name: 'Test',
@@ -109,7 +115,7 @@ test.describe(`PUT ${usersPath}`, () => {
         job: 'Driver',
       };
 
-      let response = await request.post(usersPath, { data: requestBody });
+      let response = await apiClient.post(usersPath, requestBody);
 
       //Assert status code is 201
       expect(response.status()).toBe(201);
@@ -125,7 +131,7 @@ test.describe(`PUT ${usersPath}`, () => {
         job: 'Nurse',
       };
 
-      response = await request.put(`${usersPath}/${userId}`, { data: requestBody });
+      response = await apiClient.put(`${usersPath}/${userId}`, requestBody);
 
       //Assert status code is 200
       expect(response.status()).toBe(200);
@@ -141,7 +147,7 @@ test.describe(`PUT ${usersPath}`, () => {
 
 test.describe(`DELETE ${usersPath}`, () => {
   test.describe('Positive cases', () => {
-    test('DELETE /users/id should return 204 and valid data', async ({ request }) => {
+    test('DELETE /users/id should return 204 and valid data', async ({ apiClient }) => {
       // Precondition: create the user to be updated
       let requestBody = {
         first_name: 'Test',
@@ -150,7 +156,7 @@ test.describe(`DELETE ${usersPath}`, () => {
         job: 'Driver',
       };
 
-      let response = await request.post(usersPath, { data: requestBody });
+      let response = await apiClient.post(usersPath, requestBody);
 
       //Assert status code is 201
       expect(response.status()).toBe(201);
@@ -158,7 +164,7 @@ test.describe(`DELETE ${usersPath}`, () => {
       let responseBody = await response.json();
 
       // Delete the user
-      response = await request.delete(`${usersPath}/${responseBody.id}`);
+      response = await apiClient.delete(`${usersPath}/${responseBody.id}`);
 
       //Assert status code is 204
       expect(response.status()).toBe(204);
