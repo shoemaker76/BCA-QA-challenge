@@ -3,7 +3,6 @@ import { JsonSchemas } from 'api/enums/JsonSchemas';
 import { test, expect } from 'api/api-fixture';
 import { TestInfo } from '@playwright/test';
 import { parse } from 'csv-parse/sync';
-import * as path from 'path';
 import * as fs from 'fs';
 
 const usersPath = '/api/users';
