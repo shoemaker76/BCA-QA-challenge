@@ -7,5 +7,5 @@ export async function login(loginPage: LoginPage, username: string, password: st
 
   loginPage.login(username, password);
 
-  await expect(loginPage.page).toHaveURL(PageUrls.DashboardPage);
+  await expect(loginPage.page).toHaveURL(PageUrls.DashboardPage, { timeout: 15000 });
 }

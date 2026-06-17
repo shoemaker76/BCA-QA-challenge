@@ -33,6 +33,8 @@ test.describe('Dashboard page', () => {
       await expect(dashboardPage.employeeDistributionByLocationWidget).toBeVisible();
 
       await expect(dashboardPage.sidebar.sideSection).toBeVisible();
+
+      await expect(dashboardPage.page).toHaveScreenshot();
     });
   });
 
@@ -48,7 +50,7 @@ test.describe('Dashboard page', () => {
 
       //wait for the page to be loaded
       await dashboardPage.page.waitForLoadState('load');
-      await expect(dashboardPage.page).toHaveURL(baseURL!.concat(dashboardPage.url));
+      await expect(dashboardPage.page).toHaveURL(baseURL!.concat(PageUrls.DashboardPage));
     });
 
     await test.step('click Admin and check if Admin page is loaded', async () => {

@@ -1,6 +1,7 @@
 import { DashboardPage } from 'ui/pages/DashboardPage';
 import { test, expect } from '@playwright/test';
 import { LoginPage } from 'ui/pages/LoginPage';
+import { PageUrls } from 'ui/enums/PageUrls';
 
 test.describe('Login', () => {
   const username = process.env.UI_USERNAME as string;
@@ -23,7 +24,7 @@ test.describe('Login', () => {
     });
 
     await test.step('check if redirected to dashboard page and user is logged in', async () => {
-      await expect(loginPage.page).toHaveURL(baseURL!.concat(dashboardPage.url));
+      await expect(loginPage.page).toHaveURL(baseURL!.concat(PageUrls.DashboardPage));
       await expect(dashboardPage.header.pageTitle).toHaveText('Dashboard');
 
       // check if user was logged in by checking user area
@@ -99,7 +100,7 @@ test.describe('Login', () => {
     });
 
     await test.step('check if redirected to dashboard page and user is logged in', async () => {
-      await expect(loginPage.page).toHaveURL(baseURL!.concat(dashboardPage.url));
+      await expect(loginPage.page).toHaveURL(baseURL!.concat(PageUrls.DashboardPage));
       await expect(dashboardPage.header.pageTitle).toHaveText('Dashboard');
     });
 
