@@ -45,8 +45,14 @@ export class PimPage {
   }
 
   async getFirstEmployeeNames(): Promise<string> {
-    const firstAndMidName = await this.getEmployeeOnFirstRow().locator('div').nth(2).textContent();
-    const lastName = await this.getEmployeeOnFirstRow().locator('div').nth(3).textContent();
+    const firstAndMidName = await this.getEmployeeOnFirstRow()
+      .locator('div.oxd-table-cell')
+      .nth(2)
+      .textContent();
+    const lastName = await this.getEmployeeOnFirstRow()
+      .locator('div.oxd-table-cell')
+      .nth(3)
+      .textContent();
     return `${firstAndMidName} ${lastName}`;
   }
 }
