@@ -2,7 +2,9 @@
   "compilerOptions": {
     "types": ["node"],
     "paths": {
-      "@/api/*": ["./src/api/*"]
+      "api/*": ["./src/api/*"],
+      "utils/*": ["./src/utils/*"],
+      "ui/*": ["./src/ui/*"]
     }
   }
 }
