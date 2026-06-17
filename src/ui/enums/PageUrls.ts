@@ -1,0 +1,15 @@
+export enum PageUrls {
+  LoginPage = '/web/index.php/auth/login',
+  DashboardPage = '/web/index.php/dashboard/index',
+  AdminPage = '/web/index.php/admin/viewSystemUsers',
+  PimPage = '/web/index.php/pim/viewEmployeeList',
+  LeavePage = '/web/index.php/leave/viewLeaveList',
+  TimePage = '/web/index.php/time/viewEmployeeTimesheet',
+  RecruitmentPage = '/web/index.php/recruitment/viewCandidates',
+  MyInfoPage = '/web/index.php/pim/viewPersonalDetails/empNumber/',
+  PerformancePage = '/web/index.php/performance/searchEvaluatePerformanceReview',
+  DirectoryPage = '/web/index.php/directory/viewDirectory',
+  MaintenancePage = '/web/index.php/directory/viewDirectory',
+  ClaimPage = '/web/index.php/claim/viewAssignClaim',
+  BuzzPage = '/web/index.php/buzz/viewBuzz',
+}

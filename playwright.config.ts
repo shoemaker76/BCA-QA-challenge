@@ -35,6 +35,7 @@ export default defineConfig({
       use: {
         baseURL: uiBaseUrl,
         ...devices['Desktop Chrome'],
+        screenshot: 'only-on-failure',
       },
       testDir: './src/ui/tests',
     },
@@ -44,6 +45,7 @@ export default defineConfig({
       use: {
         baseURL: uiBaseUrl,
         ...devices['Desktop Firefox'],
+        screenshot: 'only-on-failure',
       },
       testDir: './src/ui/tests',
     },
@@ -53,6 +55,7 @@ export default defineConfig({
       use: {
         baseURL: uiBaseUrl,
         ...devices['Desktop Safari'],
+        screenshot: 'only-on-failure',
       },
       testDir: './src/ui/tests',
     },
