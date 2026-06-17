@@ -56,10 +56,10 @@ In case you want to run only the UI automated tests, run:
 The UI tests support multiple browsers, so if you want to run the tests on Firefox or safari you can replace "chromium" with either "safari" or "firefox".
 
 ## Considerations
-# API automation
+### API automation
 In order to automate the API endpoints there were a few assumptions made for a few of them. As Reqres would accept any field put on the request body and return it to the user, my assumption to design the framework was to design it as if it was for a service already in use. This means that to keep the tests independent I built the preconditions and cleanup for each endpoint, even though it would not be needed for the app in question.
 
-# UI automation
+### UI automation
 There's a known issue with using OrangeHRM demo as the target of this framework. There is a shared admin user in the app. This means someone trying out something can break the runs of our test cases as they might change the test data. With all that said, the framework should be fully operational and the tests should be ok.
 
 ## Author
