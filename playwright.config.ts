@@ -6,6 +6,8 @@ import path from 'path';
 const __dirname = path.resolve();
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+const uiBaseUrl = process.env.UI_BASE_URL;
+
 export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -26,6 +28,33 @@ export default defineConfig({
         },
       },
       testDir: './src/api/tests',
+    },
+
+    {
+      name: 'chromium',
+      use: {
+        baseURL: uiBaseUrl,
+        ...devices['Desktop Chrome'],
+      },
+      testDir: './src/ui/tests',
+    },
+
+    {
+      name: 'firefox',
+      use: {
+        baseURL: uiBaseUrl,
+        ...devices['Desktop Firefox'],
+      },
+      testDir: './src/ui/tests',
+    },
+
+    {
+      name: 'webkit',
+      use: {
+        baseURL: uiBaseUrl,
+        ...devices['Desktop Safari'],
+      },
+      testDir: './src/ui/tests',
     },
   ],
 });
