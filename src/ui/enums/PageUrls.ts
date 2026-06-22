@@ -9,7 +9,7 @@ export enum PageUrls {
   MyInfoPage = '/web/index.php/pim/viewPersonalDetails/empNumber/',
   PerformancePage = '/web/index.php/performance/searchEvaluatePerformanceReview',
   DirectoryPage = '/web/index.php/directory/viewDirectory',
-  MaintenancePage = '/web/index.php/directory/viewDirectory',
+  MaintenancePage = '/web/index.php/maintenance/purgeEmployee',
   ClaimPage = '/web/index.php/claim/viewAssignClaim',
   BuzzPage = '/web/index.php/buzz/viewBuzz',
   AddEmployeePage = '/web/index.php/pim/addEmployee',

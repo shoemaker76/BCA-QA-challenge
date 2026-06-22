@@ -29,7 +29,7 @@ export class SidebarPage {
     this.performanceButton = this.sideSection.getByRole('link', { name: 'Performance' });
     this.dashboardButton = this.sideSection.getByRole('link', { name: 'Dashboard' });
     this.directoryButton = this.sideSection.getByRole('link', { name: 'Directory' });
-    this.maintenanceButton = this.sideSection.getByRole('link', { name: 'Directory' });
+    this.maintenanceButton = this.sideSection.getByRole('link', { name: 'Maintenance' });
     this.claimButton = this.sideSection.getByRole('link', { name: 'Claim' });
     this.buzzButton = this.sideSection.getByRole('link', { name: 'Buzz' });
     this.activeButton = this.sideSection.locator('a.oxd-main-menu-item.active');

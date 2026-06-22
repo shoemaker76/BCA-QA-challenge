@@ -5,7 +5,7 @@ import { expect } from '@playwright/test';
 export async function login(loginPage: LoginPage, username: string, password: string) {
   await loginPage.goto();
 
-  loginPage.login(username, password);
+  await loginPage.login(username, password);
 
   await expect(loginPage.page).toHaveURL(PageUrls.DashboardPage, { timeout: 15000 });
 }

@@ -2,8 +2,8 @@ import { test, expect } from 'api/api-fixture';
 
 const loginPath = '/api/login';
 
-test.describe('Register controller tests', () => {
-  test('POST /register should return 200 and valid token', async ({ apiClient }) => {
+test.describe('Login controller tests', () => {
+  test('POST /login should return 200 and valid token', async ({ apiClient }) => {
     const requestBody = {
       email: 'george.bluth@reqres.in',
       password: 'test_password',
@@ -22,7 +22,7 @@ test.describe('Register controller tests', () => {
     expect(responseBody.token).toMatch(/^\w{17}$/);
   });
 
-  test('POST /register should return 400 and return error message', async ({ apiClient }) => {
+  test('POST /login should return 400 and return error message', async ({ apiClient }) => {
     const requestBody = {
       email: 'george.bluth@reqres.in',
       password: '',
