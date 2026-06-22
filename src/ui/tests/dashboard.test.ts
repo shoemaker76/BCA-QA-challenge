@@ -1,18 +1,10 @@
 import { DashboardPage } from 'ui/pages/DashboardPage';
-import { test, expect } from '@playwright/test';
+import { test, expect } from 'ui/fixtures/ui-setup';
 import { LoginPage } from 'ui/pages/LoginPage';
 import { PageUrls } from 'ui/enums/PageUrls';
 import { login } from 'utils/login-helper';
 
 test.describe('Dashboard page', () => {
-  test.beforeEach(async ({ page }) => {
-    const username = process.env.UI_USERNAME as string;
-    const password = process.env.UI_PASSWORD as string;
-
-    const loginPage = new LoginPage(page);
-    await login(loginPage, username, password);
-  });
-
   test('should be able to navigate to the dashboard', async ({ page }) => {
     const dashboardPage = new DashboardPage(page);
 
